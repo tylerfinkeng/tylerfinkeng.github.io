@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tyler Fink | Portfolio</title>
+<meta name="description" content="Tyler Fink, mechanical engineering and physics student at Swarthmore College. Projects in test hardware, load testing and Arduino motor control.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2315181d'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23f6f5f1'%3ETF%3C/text%3E%3C/svg%3E">
+<style>
+:root{--accent:#d4500f;--bg:#f6f5f1;--card:#fff;--ink:#15181d;--muted:#5d6570;--line:#dcd9d0;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html:has(dialog[open]){overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+img{display:block;width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.n{color:var(--accent)}
+.btn{display:inline-block;padding:9px 16px;border:1.5px solid var(--ink);border-radius:4px;font-size:14px;font-weight:600;text-decoration:none;transition:.15s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.solid:hover{filter:brightness(.9)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+#err{position:fixed;left:16px;right:16px;bottom:16px;z-index:99;padding:14px 18px;background:#b00020;color:#fff;border-radius:6px;font:14px/1.5 var(--mono)}
+#err[hidden]{display:none}
+.nav{position:sticky;top:0;z-index:5;background:rgba(246,245,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.nav a{text-decoration:none}
+.nav-name{font-weight:700}
+.nav-links{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav .btn{padding:6px 12px;color:var(--ink)}
+.nav .btn:hover{color:var(--bg)}
+.hero{position:relative;padding:96px 0 72px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;opacity:.7;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(44px,8vw,84px);line-height:1.02;letter-spacing:-.035em;margin:10px 0 18px}
+.hero p{font-size:clamp(18px,2.2vw,22px);color:var(--muted);max-width:620px}
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;margin-top:52px;border:1.5px solid var(--ink);background:var(--line)}
+.tb div{padding:12px 16px;background:var(--card)}
+.tb b{display:block;font-size:15px;line-height:1.35;margin-top:2px}
+section{padding:76px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;line-height:1.15;margin:4px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.09);outline:none}
+.media{position:relative;aspect-ratio:16/10;display:grid;place-items:center;background-color:var(--ink);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px}
+.media:after{content:attr(data-n);font-family:var(--mono);font-size:52px;font-weight:700;color:rgba(255,255,255,.22)}
+.media img{position:absolute;inset:0;height:100%;object-fit:cover}
+.card-body{flex:1;display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px}
+.card h3{font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.card p{flex:1;font-size:14.5px;color:var(--muted)}
+.more{font-size:13px;font-weight:600;color:var(--accent);margin-top:4px}
+.card.big{grid-column:1/-1;flex-direction:row}
+.card.big .media{flex:0 0 55%;aspect-ratio:auto;min-height:340px}
+.card.big .card-body{justify-content:center;padding:36px;gap:12px}
+.card.big h3{font-size:clamp(24px,3vw,32px)}
+.card.big p{flex:0 1 auto;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:3px 8px;border:1px solid var(--line);border-radius:3px;color:var(--muted);background:var(--bg)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.skills>div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
+.skills h3{font-size:16px;margin-bottom:12px}
+.about{max-width:720px;font-size:17px;display:grid;gap:14px;margin-bottom:40px}
+.xp{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.xp h3{font-size:18px;line-height:1.3}
+.xp-org{color:var(--muted)}
+.xp ul{padding-left:18px;color:var(--muted);font-size:15px;margin-top:8px;display:grid;gap:4px}
+#contact{background:var(--ink);color:var(--bg);border:0}
+#contact .mono,footer{color:#9aa3ad}
+.seeking{font-size:18px;color:#c3c9d0;max-width:560px;margin:-14px 0 26px}
+.email{font-size:clamp(24px,5vw,46px);font-weight:700;letter-spacing:-.02em;text-decoration-color:var(--accent);text-underline-offset:6px;word-break:break-all}
+#contact .btn{border-color:var(--bg)}
+#contact .btn:hover{background:var(--bg);color:var(--ink)}
+footer{background:var(--ink);padding:0 0 36px;text-align:center}
+dialog{width:min(880px,calc(100% - 24px));max-height:calc(100vh - 32px);margin:auto;padding:0;border:1.5px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(21,24,29,.65)}
+.m-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.m-bar div{display:flex;gap:8px}
+.m-bar button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border:1.5px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer}
+.m-bar button:hover{background:var(--ink);color:var(--bg)}
+#mBody{flex:1;min-height:0;overflow-y:auto}
+.cover{aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
+.m-body{padding:30px clamp(20px,5vw,44px) 40px}
+.m-body h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;line-height:1.15;margin:6px 0}
+.m-sub{font-size:18px;color:var(--muted);margin-bottom:14px}
+.m-body h4{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:30px 0 10px}
+.m-body ol,.m-body ul{padding-left:20px;display:grid;gap:6px}
+.m-body ul.results{list-style:none;padding:0}
+.results li{padding:10px 14px;border-left:3px solid var(--accent);background:var(--bg);font-weight:500}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.gallery img{border:1px solid var(--line);border-radius:4px}
+.gallery figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.card.big{flex-direction:column}.card.big .media{flex:none;aspect-ratio:16/10;min-height:0}.card.big .card-body{padding:20px}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.xp{grid-template-columns:1fr;gap:4px}.nav-links .opt{display:none}section{padding:56px 0}.hero{padding:64px 0 56px}}
+.dwg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:24px}
+.dwg{display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--ink);border-radius:2px;cursor:zoom-in;transition:transform .2s,box-shadow .2s}
+.dwg:hover,.dwg:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.12);outline:none}
+.dwg-sheet{position:relative;aspect-ratio:22/17;display:grid;place-items:center;background:#fff;margin:10px;border:1px solid var(--ink);overflow:hidden}
+.dwg-sheet:after{content:"PREVIEW";font-family:var(--mono);font-size:13px;letter-spacing:.2em;color:var(--line)}
+.dwg-sheet img{position:absolute;inset:0;height:100%;object-fit:contain;background:#fff;z-index:1;transition:transform .3s}
+.dwg:hover .dwg-sheet img{transform:scale(1.04)}
+.dwg-zoom{position:absolute;right:8px;bottom:8px;z-index:2;font-family:var(--mono);font-size:11px;padding:3px 8px;background:var(--ink);color:#fff;border-radius:2px;opacity:0;transition:.2s}
+.dwg-zoom:empty{display:none}
+.dwg:hover .dwg-zoom,.dwg:focus-visible .dwg-zoom{opacity:1}
+.tblk{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ink);border-top:1.5px solid var(--ink)}
+.tblk div{background:var(--card);padding:6px 10px;min-width:0}
+.tblk .t-wide{grid-column:1/-1}
+.tblk span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tblk b{display:block;font-size:13.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tblk .t-wide b{font-size:16px;white-space:normal}
+.dwg-notes{padding:10px 12px 12px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}
+#viewer{width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0;border:0;border-radius:0;background:#0e1013;color:#fff}
+#viewer::backdrop{background:#0e1013}
+.v-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid #2a2f36}
+.v-bar .mono{flex:1;min-width:0;color:#c3c9d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-bar button,.v-bar a{font:inherit;font-size:13px;font-weight:600;min-width:36px;padding:6px 10px;border:1.5px solid #3a414a;border-radius:4px;background:none;color:#fff;cursor:pointer;text-decoration:none;text-align:center}
+.v-bar button:hover,.v-bar a:hover{background:#fff;color:#0e1013;border-color:#fff}
+.v-stage{flex:1;min-height:0;position:relative;overflow:hidden;cursor:grab;touch-action:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px}
+.v-stage.drag{cursor:grabbing}
+#vImg{position:absolute;left:0;top:0;width:auto;max-width:none;transform-origin:0 0;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5);user-select:none;-webkit-user-drag:none}
+.v-foot{padding:8px 14px;text-align:center;color:#6b737d;border-top:1px solid #2a2f36}
+@media (max-width:640px){.v-foot{display:none}.v-bar{flex-wrap:wrap}}
+.dwg-tabs{position:absolute;left:8px;top:8px;z-index:3;display:flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden;background:#fff}
+.dwg-tabs button{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border:0;background:#fff;color:var(--muted);cursor:pointer}
+.dwg-tabs button.on{background:var(--ink);color:#fff}
+.dwg[data-view="model"] .im-dwg,.dwg[data-view="dwg"] .im-model{display:none}
+.v-tabs{display:flex;border:1.5px solid #3a414a;border-radius:4px;overflow:hidden}
+.v-bar .v-tabs button{border:0;border-radius:0}
+.v-bar .v-tabs button.on{background:#fff;color:#0e1013}
+#print{display:none}
+@media print{
+  @page{size:letter;margin:.5in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{overflow:visible!important}
+  body{background:#fff!important}
+  body>*:not(#print){display:none!important}
+  #print{display:block;font-size:10.5pt;line-height:1.45}
+  .pp{break-after:page;page-break-after:always}
+  .pp:last-child{break-after:auto;page-break-after:auto}
+  #print h1{font-size:40pt;letter-spacing:-.03em;line-height:1;margin:6pt 0 10pt}
+  #print h2{font-size:20pt;letter-spacing:-.02em;line-height:1.15;margin:2pt 0 4pt}
+  #print h4{font:700 8pt var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:12pt 0 4pt}
+  #print p{margin-bottom:4pt}
+  #print ol,#print ul{padding-left:16pt}
+  #print .mono{font-size:8pt}
+  #print .tb{margin-top:18pt}
+  .p-tag{font-size:14pt;color:var(--muted);max-width:5.5in}
+  .p-sub{color:var(--muted)}
+  .p-head{display:flex;justify-content:space-between;border-bottom:1.5pt solid var(--ink);padding-bottom:4pt;margin-bottom:12pt}
+  .p-cover{max-height:3.2in;object-fit:contain;margin:8pt 0;border:1pt solid var(--line)}
+  .p-gal{display:grid;grid-template-columns:1fr 1fr;gap:10pt;margin-top:8pt}
+  .p-gal figure{break-inside:avoid}
+  .p-gal img{max-height:2.4in;object-fit:contain;border:1pt solid var(--line)}
+  .p-gal figcaption{font-size:8pt;color:var(--muted)}
+  .p-dwg{max-height:5.5in;object-fit:contain;border:1pt solid var(--ink);margin-top:6pt}
+  .p-3d{max-height:2.3in;object-fit:contain;margin-top:8pt}
+  .p-xp{display:grid;grid-template-columns:1.5in 1fr;gap:10pt;padding:5pt 0;border-top:.5pt solid var(--line);break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div id="err" hidden></div>
+<script>
+  // Safety net: shows a red box instead of a blank page if something breaks.
+  function showErr(msg) { var b = document.getElementById("err"); b.hidden = false; b.textContent = msg; }
+  window.addEventListener("error", function (e) {
+    showErr("Problem" + (e.lineno ? " on line " + e.lineno : "") + ": " + e.message +
+      ". Usually a missing quote, comma or bracket near that line.");
+  });
+  window.addEventListener("load", function () {
+    if (!document.getElementById("err").hidden) return;
+    if (typeof SITE === "undefined" || typeof PROJECTS === "undefined") {
+      showErr("Chunk 2 is missing or incomplete. Paste it at the bottom of the file.");
+    } else if (!document.getElementById("grid").children.length) {
+      showErr("Chunk 3 is missing or incomplete. Paste it at the bottom of the file.");
+    }
+  });
+</script>
+
+<header class="nav"><div class="wrap">
+  <a class="nav-name" href="#top">Tyler Fink</a>
+  <nav class="nav-links">
+    <a href="#projects">Projects</a>
+    <a class="opt" href="#drawings">Drawings</a>
+    <a class="opt" href="#skills">Skills</a>
+    <a class="opt" href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <div class="hero"><div class="wrap" id="hero"></div></div>
+
+  <section id="projects"><div class="wrap">
+    <div class="mono"><span class="n">01</span> / Selected work</div>
+    <h2>Projects</h2>
+    <div class="grid" id="grid"></div>
+  </div></section>
+<section id="drawings"><div class="wrap">
+    <div class="mono"><span class="n"></span> / Technical drawings</div>
+    <h2>Drawings</h2>
+    <div class="dwg-grid" id="dwgGrid"></div>
+  </div></section>
+  <section id="skills"><div class="wrap">
+    <div class="mono"><span class="n">02</span> / Toolbox</div>
+    <h2>Skills</h2>
+    <div class="skills" id="skillsGrid"></div>
+  </div></section>
+
+  <section id="experience"><div class="wrap">
+    <div class="mono"><span class="n">03</span> / Background</div>
+    <h2>About &amp; Experience</h2>
+    <div class="about" id="about"></div>
+    <div id="xpList"></div>
+  </div></section>
+
+  <section id="contact"><div class="wrap">
+    <div class="mono"><span class="n">04</span> / Contact</div>
+    <h2>Get in touch</h2>
+    <div id="contactBox"></div>
+  </div></section>
+</main>
+<footer class="mono" id="footer"></footer>
+
+<dialog id="modal">
+  <div class="m-bar">
+    <span class="mono" id="mLabel"></span>
+    <div>
+      <button id="mPrev" aria-label="Previous project">← Prev</button>
+      <button id="mNext" aria-label="Next project">Next →</button>
+      <button id="mClose" aria-label="Close">✕</button>
+    </div>
+  </div>
+  <div id="mBody"></div>
+</dialog>
+
+<script>
+/* ===================== EDIT ZONE START ===================== */
+
+const SITE = {
+  name: "Tyler Fink",
+  title: "Mechanical Engineering & Physics Student",
+  tagline: "I design, wire and program test hardware.",
+  email: "tfink1@swarthmore.edu",
+  linkedin: "https://linkedin.com/in/tyler-fink1",
+  resume: "resume.pdf",
+  seeking: "I'm looking for a Summer 2027 mechanical engineering internship.",
+
+  // Boxes under your name: ["Label", "Value"]
+  facts: [
+    ["School", "Swarthmore College"],
+    ["Degrees", "B.S. Engineering (Mechanical) + B.A. Physics"],
+    ["Graduating", "May 2028"],
+    ["Seeking", "Summer 2027 internship"],
+  ],
+
+  about: [
+    "I'm a junior at Swarthmore College with a double major in General Engineering (mechanical concentration) and Physics. I graduate in May 2028.",
+    "Most of my work is hands-on. In the granular materials lab I modeled parts in Fusion, built two rigs around an Arduino Uno and chased down the faults that kept them from running reliably. I've also been fixing equipment on my family's farm since 2016.",
+  ],
+
+  skills: {
+    "CAD & Software": ["Autodesk Fusion", "AutoCAD", "MATLAB", "Simulink", "Python", "Multisim", "Linux", "Adobe Illustrator"],
+    "Manufacturing": ["Lathe", "Drill Press", "Welding", "Soldering", "3D Printing (Prusa MK4, PrusaSlicer)", "Mechanical Assembly", "Equipment Repair"],
+    "Design & Test": ["Mechanical Design", "Rapid Prototyping", "Engineering Drawings", "Structural Load Testing", "Tensile Testing (UTM)", "Truss Analysis", "Photo elasticity Analysis", "Fluorescence Microscopy", "Image Analysis", "Data Analysis"],
+    "Electromechanical": ["Arduino", "Raspberry Pi", "Embedded Systems", "Motor Drivers", "Stepper Motors", "Servo Motors", "Brushed DC Motors"],
+    "Project Leadership": ["Team Coordinator", "Budgeting", "Materials Coordination", "Technical Posters"],	
+  },
+
+  experience: [
+    {
+      role: "B.S. General Engineering (Mechanical Concentration) and B.A. Physics",
+      org: "Swarthmore College, Swarthmore, PA",
+      dates: "Aug. 2024 – Expected May 2028",
+      bullets: [
+        "GPA: 3.5/4.0",
+        "Coursework: Engineering Design, Statics, Mechanics of Materials, Thermodynamics, Linear Systems Analysis, Circuit Analysis, Linear Algebra, Optics, Quantum Mechanics. Spring 2027: Embedded Systems, Fundamentals of Materials Engineering, Analytical Dynamics.",
+        "Clubs: Robotics, Chess (Board Member), Archery.",
+      ],
+    },
+    {
+      role: "Granular Physics Research Assistant",
+      org: "Swarthmore College",
+      dates: "May 2026 – Present",
+      bullets: [
+        "Built two Arduino Uno rigs, modeling the parts in Fusion and doing the wiring and code: a stepper-driven grain apparatus and a syringe pump built to push air into inflatable grains.",
+        "Fixed wiring, Linux and Python motor-control faults that were hurting reliability and data collection.",
+        "Ran photoelastic analysis over 5 trials per amplitude and found force chains more likely to break at greater amplitudes. Presented the results to the department.",
+      ],
+    },
+    {
+      role: "Laboratory Intern, Robotics and UAV (Part-Time)",
+      org: "Bluefield State University, Bluefield, WV",
+      dates: "Jan. 2024 – May 2024",
+      bullets: [
+        "Led design of a modular, 3D-printed tool mounting system for a robotic canine. Three iterations took the lock from spring mechanisms to simple pins.",
+        "Used a lathe, drill press and UTM to solve faculty and student equipment problems.",
+        "Helped machine and assemble hardware for a UAV project.",
+      ],
+    },
+ {
+      role: "Biology Research Assistant",
+      org: "Swarthmore College",
+      dates: "Sept. 2026 – Present",
+      bullets: [
+        "Developed MATLAB code to segment and track biological tissue.",
+        "Built Python tools for lab data analysis.",
+        "Use fluorescence in vivo microscopy to image neural activity in a living organism.",
+      ],
+    },
+    {
+      role: "Farm Equipment Operator and Maintainer",
+      org: "Family Farm",
+      dates: "Jan. 2016 – Present",
+      bullets: [
+        "Operate farm equipment and diagnose its mechanical faults.",
+        "Traced a lawn mower fault and replaced the solenoid and drive belt.",
+        "Helped tear down a tractor engine to find a water fault in one cylinder.",
+      ],
+    },
+   
+    {
+      role: "Civil Engineering Intern (Part-Time)",
+      org: "Thompson & Litton, Bluefield, WV",
+      dates: "Jan. 2024 – May 2024",
+      bullets: [
+        "Analyzed electrical and floor plans with an engineering team across several projects.",
+        "Visited job sites to see construction sequencing and project management firsthand.",
+      ],
+    },
+    {
+      role: "Public Safety Worker",
+      org: "Swarthmore College",
+      dates: "Nov. 2024 – Aug. 2025",
+bullets: [
+        "Worked with public safety to ensure safe campus operations during high volume events.",
+        "Tested safety equipment on campus and logged functionality.",
+      ],
+    },
+  ],
+};
+
+/* PROJECT TEMPLATE: copy from { to }, and paste it into the list below.
+   Only title is required; delete any line you don't need.
+   The FIRST project gets the big featured card.
+  {
+    title: "Project Title",
+    subtitle: "One-line description",
+    date: "2025",
+    role: "Your role",
+    tools: ["SolidWorks", "FEA"],
+    cover: "images/your-cover.jpg",
+    summary: "1–2 sentences shown on the card.",
+    problem: "What needed solving.",
+    approach: ["Step one", "Step two"],
+    results: ["Outcome one", "Outcome two"],
+    images: [{ src: "images/photo.jpg", caption: "What this shows" }],
+    links: [{ label: "Report (PDF)", url: "files/report.pdf" }],
+  },
+*/
+
+const PROJECTS = [
+  {
+    title: "Force-Chain Test Apparatus",
+    subtitle: "Stepper-driven rig that makes grain pile experiments repeatable",
+    date: "Summer 2026",
+    role: "Research assistant, Swarthmore granular materials lab",
+    tools: ["Autodesk Fusion", "Arduino Uno", "Stepper Motor", "L293D Driver", "Python", "Linux"],
+    cover: "images/force-chain-cover.jpg",
+    summary: "A modular, Arduino-driven rig that moves grains the same way every run, so force chains can be compared between trials.",
+    problem: "Force chains are the paths that carry load through a pile of grains. A pile never settles the same way twice, so comparing trials means the motion going into it has to stay the same.",
+    approach: [
+      "Modeled the parts in Autodesk Fusion and built a modular apparatus with an acrylic housing.",
+      "Wired an Arduino Uno to a stepper motor through an L293D driver and wrote the control code.",
+      "Tracked down faults in the wiring, Linux code and Python motor control until data collection was reliable.",
+      "Varied amplitude from 1.25 to 2.3 cm with 5 trials at each, covering heights from the bottom up to 18 cm.",
+      "Tracked the fraction of mobilized grains. Measured the total change in force chains with G², the squared intensity gradient of the photoelastic images.",
+    ],
+    results: [
+      "Made force-chain experiments in the grain pile repeatable",
+      "Found chains were more likely to break at greater amplitudes",
+      "Presented the results to the department",
+    ],
+    images: [
+      { src: "images/force-chain-mobilized.png", caption: "Change in the fraction of mobilized grains" },
+      { src: "images/force-chain-g2.png", caption: "Total change in force chains, measured with G²" },
+    ],
+  },
+{
+    title: "Tensile Testing of Brass and Plastic",
+    subtitle: "20+ specimens tested on a universal testing machine",
+    date: "Fall 2026",
+    tools: ["UTM", "MATLAB", "Stress-Strain Analysis"],
+    cover: "images/tensile-cover.jpg",
+    summary: "Tested 20+ specimens against expected values and wrote reports on how brass and plastic behave in tension.",
+    problem: "Measure how different materials behave in tension and check the measurements against expected values. Then write a memo to a client describing found behaviors for each of the materials.",
+    approach: [
+      "Tested 20+ specimens, from brass to plastic, on a UTM.",
+      "Plotted stress-strain data in MATLAB and compared measured values with expected ones.",
+      "Wrote reports on the stress-strain behavior.",
+    ],
+    results: ["Brass behaved as a ductile material", "Plastic showed ductile necking"],
+  },
+  {
+    title: "Aluminum Truss",
+    subtitle: "Bolted truss that carried more than its predicted failure load",
+    date: "Spring 2025",
+    role: "Team project",
+    tools: ["Truss Analysis", "Structural Load Testing", "Mechanical Assembly"],
+    cover: "images/truss-cover.jpg",
+    summary: "A 15 to 20 lb bolted aluminum truss that carried 2,000 lb without failing. The predicted failure load was 1,800 lb.",
+    problem: "Build a light aluminum truss and load-test it against a predicted failure load.",
+    approach: [
+      "Designed the truss as a team and assembled it with bolted joints, making changes as we built.",
+      "Took the 1,800 lb failure prediction from a member-force analysis program written by a previous student.",
+      "Load-tested the truss up to 2,000 lb, where testing stopped.",
+    ],
+    results: [
+      "Held 2,000 lb without failing, 200 lb past the prediction, likely thanks to the changes made during the build",
+      "At least 100:1 load-to-weight ratio",
+    ],
+  },
+  {
+    title: "Syringe Pump for Inflatable Grains",
+    subtitle: "Arduino-controlled pump with a brushed DC motor",
+    date: "Fall 2026",
+    role: "Research assistant, Swarthmore granular materials lab",
+    tools: ["Autodesk Fusion", "Arduino Uno", "Brushed DC Motor"],
+    cover: "images/syringe-pump-cover.jpg",
+    summary: "A pump built to push air into inflatable grains, set up for the Summer 2027 team to experiment with.",
+    problem: "Experiments with inflatable grains need a controlled way to get air into them.",
+    approach: [
+      "Modeled the parts in Autodesk Fusion.",
+      "Weighed torque against speed in choosing the motor and drive mechanism.",
+      "Wired the motor to an Arduino Uno and wrote the control code.",
+    ],
+    results: ["Setup ready for the Summer 2027 research team to build on"],
+  },
+  {
+    title: "Wind Energy Kite",
+    subtitle: "Servo mechanism that pulls a kite's sides back to get it out of the air",
+    date: "Ongoing",
+    role: "With one other student and a professor",
+    tools: ["Arduino Nano", "Servo Motor"],
+    cover: "images/kite-cover.jpg",
+    summary: "Developing a servo setup that pulls in the sides of a wind energy kite to bring it down.",
+    problem: "The kite needs a way to be taken out of the air.",
+    approach: [
+      "Our team designed a servo motor setup that pulls the sides of the kite back.",
+      "An Arduino Nano triggers the motor.",
+    ],
+    results: ["Early prototype: motor wiring and code are done", "Next test: mounting it on a kite"],
+  },
+  {
+    title: "Plant-Watering System",
+    subtitle: "Compact 3D-printed system with an integrated screen",
+    date: "Fall 2024",
+    role: "Team project",
+    tools: ["Autodesk Fusion", "3D Printing"],
+    cover: "images/plant-watering-cover.jpg",
+    summary: "We designed the body in fusion, then 3D printed and assembled it.",
+    problem: "Fit automatic watering and a screen into a small system under limits on size, usability and durability.",
+    approach: [
+      "Designed the body and its integrated screen in Autodesk Fusion.",
+      "3D printed the parts and built the system.",
+      "Used a premade code and wiring template for the electronics.",
+    ],
+    results: ["A printed, assembled system from our own design"],
+  },
+ {
+    title: "Modular Mount for a Robotic Dog",
+    subtitle: "Pin-locked system for carrying tools, made so people can print their own attachments",
+    date: "Spring 2024",
+    role: "Design lead, Bluefield State Robotics and UAV Lab (part-time)",
+    tools: ["CAD", "3D Printing", "Mechanical Design"],
+    cover: "images/canine-cover.jpg",
+    summary: "A mount for a robotic dog, designed so people can print their own tool attachments. It took 3 designs to get the lock right.",
+    problem: "The robotic dog needed a way to carry tools and other items. Modularity mattered most: someone should be able to print a new attachment and lock it on.",
+    approach: [
+      "Took measurements and turned them into engineering drawings.",
+      "Tried two locking mechanisms that used springs. Both were more complicated than the job needed.",
+      "Dropped the springs in the third design and held the attachment with pins.",
+    ],
+    results: ["Simple pin lock in place of the spring mechanisms", "Working 3D-printed prototype"],
+  },
+  {
+    title:    "Simon Says Game",
+    subtitle: "Memory game on a 4x4 light-up button grid",
+    date: "Fall 2025",
+    role:     "Team Organizer",
+    tools:    ["Adafruit NeoTrellis", "Budgeting", "Team Leadership"],
+    cover:    "images/simon-says-cover.jpg",
+    summary:  "Coordinated a team building a Simon Says game on a NeoTrellis button grid.",
+    problem: "Needed to build a unique application of an embedded system.",
+    approach: [
+      "Directed the team's work.",
+      "Coordinated materials and budget.",
+      "Designed the project poster.",
+    ],
+    results: ["A working game that classmates and professors enjoyed"],
+  },
+];
+/* DRAWINGS: one { } block per drawing. Delete any line you don't need.
+   image = PNG preview of the sheet (in images/)
+   pdf   = full drawing (in files/). Only add once the PDF exists. */
+const DRAWINGS = [
+  {
+    title: "Syringe & Motor Mount",
+    number: "TF-001",
+    rev: "2",
+    project: "Syringe Pump for Inflatable Grains",
+    scale: "1:2",
+    notes: "Mounts the motor to the housing and keeps the drive aligned.",
+    image: "images/lindriverdwg.png",
+    model: "images/lindriverimg.png",
+    pdf: "images/lindriverdwg.pdf",
+  },
+{
+    title: "Force Chain Apparatus Side Clamp",
+    number: "TF-002",
+    rev: "7",
+    project: "Force-Chain Test Apparatus",
+    scale: "2:1",
+    notes: "Holds the sides of the acrylic in place and utilizes a rail system for removability.",
+    image: "images/clampdwg.png",
+    model: "images/inflatclampimg.png",
+    pdf: "images/clampdwg.pdf",
+  },
+{
+    title: "Lab Materials Organizer",
+    number: "TF-003",
+    rev: "4",
+    project: "Granular Physics Lab",
+    scale: "1:3",
+    notes: "Has multiple areas for varying screw sizes and includes a larger front section to hold hex driver and screwdriver bits.",
+    image: "images/organdwg.png",
+    model: "images/organimg.png",
+    pdf: "images/organdwg.pdf",
+  },
+{
+    title: "Cheese Grater",
+    number: "TF-004",
+    rev: "1",
+    project: "Personal Project",
+    scale: "1:4",
+    notes: "Ongoing passion project with a friend to build a motorized cheese grater. Used a rough sketch, decided on dimensions, then drew this prototype body. Identified issues with ergonomics for the next prototype.",
+    image: "images/cheesegraterdwg.png",
+    model: "images/cheesegraterimg.png",
+    pdf: "images/cheesegraterdwg.pdf",
+  },
+];
+/* ===================== EDIT ZONE END ===================== */
+</script>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const num = i => String(i + 1).padStart(2, "0");
+  const chips = a => (a && a.length) ? '<div class="chips">' + a.map(t => '<span class="chip">' + esc(t) + '</span>').join("") + '</div>' : "";
+  const list = (tag, items, cls) => (items && items.length)
+    ? '<' + tag + (cls ? ' class="' + cls + '"' : '') + '>' + items.map(x => '<li>' + esc(x) + '</li>').join("") + '</' + tag + '>' : "";
+  const sec = (heading, body) => body ? '<h4>' + heading + '</h4>' + body : "";
+
+  // Runs fn on any image that fails to load (missing file).
+  function whenBroken(root, fn) {
+    root.querySelectorAll("img").forEach(img => {
+      if (img.complete && !img.naturalWidth) fn(img);
+      else img.addEventListener("error", () => fn(img));
+    });
+  }
+
+  const resumeBtn = SITE.resume
+    ? '<a class="btn" href="' + esc(SITE.resume) + '" target="_blank" rel="noopener">Résumé</a>' : "";
+
+  /* ---------- Hero ---------- */
+  const facts = (SITE.facts && SITE.facts.length)
+    ? '<div class="tb">' + SITE.facts.map(f => '<div><span class="mono">' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>').join("") + '</div>' : "";
+  $("hero").innerHTML =
+    '<div class="mono">' + esc(SITE.title) + '</div>' +
+    '<h1>' + esc(SITE.name) + '</h1>' +
+    '<p>' + esc(SITE.tagline) + '</p>' +
+    '<div class="row"><a class="btn solid" href="#projects">View projects</a>' + resumeBtn + '</div>' +
+    facts;
+
+  /* ---------- Project cards ---------- */
+  $("grid").innerHTML = PROJECTS.map((p, i) =>
+    '<article class="card' + (i === 0 ? ' big' : '') + '" data-i="' + i + '" tabindex="0" role="button">' +
+      '<div class="media" data-n="' + num(i) + '">' +
+        (p.cover ? '<img src="' + esc(p.cover) + '" alt="' + esc(p.title) + '">' : '') +
+      '</div>' +
+      '<div class="card-body">' +
+        '<div class="mono"><span class="n">' + num(i) + '</span>' + (p.date ? ' / ' + esc(p.date) : '') + '</div>' +
+        '<h3>' + esc(p.title) + '</h3>' +
+        '<p>' + esc(p.summary || p.subtitle || "") + '</p>' +
+        chips((p.tools || []).slice(0, i === 0 ? 6 : 3)) +
+        '<div class="more">View project →</div>' +
+      '</div>' +
+    '</article>').join("");
+  whenBroken($("grid"), img => img.remove());   // missing photo -> dark numbered tile shows
+
+  /* ---------- Skills, about, experience ---------- */
+  $("skillsGrid").innerHTML = Object.keys(SITE.skills).map(group =>
+    '<div><h3>' + esc(group) + '</h3>' + chips(SITE.skills[group]) + '</div>').join("");
+
+  $("about").innerHTML = (SITE.about || []).map(p => '<p>' + esc(p) + '</p>').join("");
+
+  $("xpList").innerHTML = (SITE.experience || []).map(e =>
+    '<div class="xp">' +
+      '<div class="mono">' + esc(e.dates) + '</div>' +
+      '<div><h3>' + esc(e.role) + '</h3><div class="xp-org">' + esc(e.org) + '</div>' + list("ul", e.bullets) + '</div>' +
+    '</div>').join("");
+
+  /* ---------- Contact + footer ---------- */
+  $("contactBox").innerHTML =
+    (SITE.seeking ? '<p class="seeking">' + esc(SITE.seeking) + '</p>' : '') +
+    '<a class="email" href="mailto:' + esc(SITE.email) + '">' + esc(SITE.email) + '</a>' +
+    '<div class="row">' +
+      (SITE.linkedin ? '<a class="btn" href="' + esc(SITE.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>' : '') +
+      resumeBtn +
+    '</div>';
+  $("footer").textContent = "© " + new Date().getFullYear() + " " + SITE.name;
+  document.title = SITE.name + " | Portfolio";
+
+  /* ---------- Project pop-up ---------- */
+  const modal = $("modal");
+  let current = 0;
+
+  function openProject(i) {
+    current = (i + PROJECTS.length) % PROJECTS.length;
+    const p = PROJECTS[current];
+    $("mLabel").textContent = "Project " + num(current) + " / " + num(PROJECTS.length - 1);
+
+    const gallery = (p.images && p.images.length)
+      ? '<div class="gallery">' + p.images.map(g =>
+          '<figure><a href="' + esc(g.src) + '" target="_blank" rel="noopener"><img src="' + esc(g.src) + '" alt="' + esc(g.caption || p.title) + '"></a>' +
+          '<figcaption>' + esc(g.caption) + '</figcaption></figure>').join("") + '</div>' : "";
+    const links = (p.links && p.links.length)
+      ? '<div class="row" style="margin-top:0">' + p.links.map(l =>
+          '<a class="btn" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>').join("") + '</div>' : "";
+
+    $("mBody").innerHTML =
+      (p.cover ? '<img class="cover" src="' + esc(p.cover) + '" alt="' + esc(p.title) + '">' : '') +
+      '<div class="m-body">' +
+        '<div class="mono">' + [p.date, p.role].filter(Boolean).map(esc).join(" · ") + '</div>' +
+        '<h2>' + esc(p.title) + '</h2>' +
+        (p.subtitle ? '<p class="m-sub">' + esc(p.subtitle) + '</p>' : '') +
+        chips(p.tools) +
+        sec("Problem", p.problem ? '<p>' + esc(p.problem) + '</p>' : '') +
+        sec("Approach", list("ol", p.approach)) +
+        sec("Results", list("ul", p.results, "results")) +
+        sec("Gallery", gallery) +
+        sec("Links", links) +
+      '</div>';
+
+    // Hide missing photos; drop the Gallery heading if none are left.
+    whenBroken($("mBody"), img => {
+      const fig = img.closest("figure");
+      if (!fig) { img.remove(); return; }
+      const g = fig.parentElement;
+      fig.remove();
+      if (!g.children.length) { if (g.previousElementSibling) g.previousElementSibling.remove(); g.remove(); }
+    });
+
+    if (!modal.open) modal.showModal();
+    $("mBody").scrollTop = 0;
+  }
+
+  $("grid").addEventListener("click", e => {
+    const card = e.target.closest(".card");
+    if (card) openProject(+card.dataset.i);
+  });
+  $("grid").addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) {
+      e.preventDefault();
+      openProject(+e.target.dataset.i);
+    }
+  });
+  $("mPrev").addEventListener("click", () => openProject(current - 1));
+  $("mNext").addEventListener("click", () => openProject(current + 1));
+  $("mClose").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+  document.addEventListener("keydown", e => {
+    if (!modal.open) return;
+    if (e.key === "ArrowLeft") openProject(current - 1);
+    if (e.key === "ArrowRight") openProject(current + 1);
+  });
+})();
+</script>
+<script>
+(function () {
+  const START_VIEW = "model";   // "model" = show 3D first, "dwg" = show drawing first
+
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const list = (typeof DRAWINGS !== "undefined") ? DRAWINGS : [];
+  const renumber = () => document.querySelectorAll("section > .wrap > .mono .n")
+    .forEach((el, i) => { el.textContent = String(i + 1).padStart(2, "0"); });
+
+  if (!list.length) {
+    document.getElementById("drawings").remove();
+    const link = document.querySelector('a[href="#drawings"]');
+    if (link) link.remove();
+    renumber();
+    return;
+  }
+
+  list.forEach((d, i) => { d._no = d.number || "TF-" + String(i + 1).padStart(3, "0"); });
+  const shown = list.filter(d => d.image || d.model);
+  const has  = (d, m) => m === "model" ? !!d.model : !!d.image;
+  const pick = (d, m) => has(d, m) ? m : (m === "model" ? "dwg" : "model");
+  const src  = (d, m) => m === "model" ? d.model : d.image;
+  const tabs = (d, m, cls, id) => (d.model && d.image) || id
+    ? `<div class="${cls}"${id ? ` id="${id}"` : ""}><button data-v="model" class="${m === "model" ? "on" : ""}">3D</button><button data-v="dwg" class="${m === "dwg" ? "on" : ""}">Drawing</button></div>` : "";
+  const cell = (label, value, cls) =>
+    `<div${cls ? ` class="${cls}"` : ""}><span>${label}</span><b>${esc(value || "—")}</b></div>`;
+
+  /* ---------- Cards ---------- */
+  const grid = document.getElementById("dwgGrid");
+  grid.innerHTML = list.map((d, i) => {
+    const m = pick(d, START_VIEW);
+    return `
+    <article class="dwg" data-i="${i}" data-view="${m}" tabindex="0" role="button" aria-label="Open: ${esc(d.title)}">
+      <div class="dwg-sheet">
+        ${d.model ? `<img class="im-model" src="${esc(d.model)}" alt="${esc(d.title)} 3D view" loading="lazy" onerror="this.remove()">` : ""}
+        ${d.image ? `<img class="im-dwg" src="${esc(d.image)}" alt="${esc(d.title)} drawing" loading="lazy" onerror="this.remove()">` : ""}
+        ${tabs(d, m, "dwg-tabs")}
+        <span class="dwg-zoom">${(d.image || d.model) ? "Click to enlarge" : (d.pdf ? "Open PDF" : "")}</span>
+      </div>
+      <div class="tblk">
+        ${cell("Title", d.title, "t-wide")}
+        ${cell("Dwg No.", d._no)}${cell("Scale", d.scale)}${cell("Rev", d.rev)}
+        ${cell("Units", d.units || "mm", "t-wide")}
+      </div>
+      ${(d.project || d.notes) ? `<div class="dwg-notes">${d.project ? `<div class="mono">${esc(d.project)}</div>` : ""}${esc(d.notes || "")}</div>` : ""}
+    </article>`;
+  }).join("");
+
+  function setCardView(card, m) {
+    card.dataset.view = m;
+    card.querySelectorAll(".dwg-tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === m));
+  }
+  function activate(card) {
+    const d = list[+card.dataset.i];
+    if (d.image || d.model) openViewer(shown.indexOf(d), card.dataset.view);
+    else if (d.pdf) window.open(d.pdf, "_blank", "noopener");
+  }
+  grid.addEventListener("click", e => {
+    const card = e.target.closest(".dwg");
+    if (!card) return;
+    const tab = e.target.closest(".dwg-tabs button");
+    if (tab) setCardView(card, tab.dataset.v);
+    else activate(card);
+  });
+  grid.addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("dwg")) { e.preventDefault(); activate(e.target); }
+  });
+
+  /* ---------- Full-screen viewer ---------- */
+  const v = document.createElement("dialog");
+  v.id = "viewer";
+  v.innerHTML = `
+    <div class="v-bar">
+      <span class="mono" id="vLabel"></span>
+      ${tabs({}, "model", "v-tabs", "vTabs")}
+      <button id="vOut" aria-label="Zoom out">−</button>
+      <button id="vFit">Fit</button>
+      <button id="vIn" aria-label="Zoom in">+</button>
+      <a id="vPdf" target="_blank" rel="noopener">PDF ↗</a>
+      <button id="vPrev" aria-label="Previous">←</button>
+      <button id="vNext" aria-label="Next">→</button>
+      <button id="vClose" aria-label="Close">✕</button>
+    </div>
+    <div class="v-stage" id="vStage"><img id="vImg" alt="" draggable="false"></div>
+    <div class="v-foot mono">Scroll to zoom · drag to pan · double-click to zoom in · V to switch 3D/drawing · Esc to close</div>`;
+  document.body.appendChild(v);
+
+  const $ = id => document.getElementById(id);
+  const stage = $("vStage"), img = $("vImg");
+  let cur = 0, mode = START_VIEW, s = 1, fitS = 1, tx = 0, ty = 0, drag = null;
+
+  const apply = () => { img.style.transform = `translate(${tx}px,${ty}px) scale(${s})`; };
+  function fit() {
+    const r = stage.getBoundingClientRect(), w = img.naturalWidth, h = img.naturalHeight;
+    if (!w || !h) return;
+    s = fitS = Math.min(r.width / w, r.height / h) * 0.94;
+    tx = (r.width - w * s) / 2; ty = (r.height - h * s) / 2;
+    apply();
+  }
+  function zoomAt(f, mx, my) {
+    const ns = Math.min(Math.max(s * f, fitS * 0.5), fitS * 10);
+    tx = mx - (mx - tx) * ns / s; ty = my - (my - ty) * ns / s; s = ns;
+    apply();
+  }
+  const zoomCenter = f => { const r = stage.getBoundingClientRect(); zoomAt(f, r.width / 2, r.height / 2); };
+
+  function openViewer(i, m) {
+    cur = (i + shown.length) % shown.length;
+    if (m) mode = m;
+    const d = shown[cur], vm = pick(d, mode);
+    $("vLabel").textContent = `${d._no} · ${d.title} · ${vm === "model" ? "3D view" : "Drawing"}` +
+      (shown.length > 1 ? `  (${cur + 1}/${shown.length})` : "");
+    $("vTabs").style.display = (d.model && d.image) ? "" : "none";
+    $("vTabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === vm));
+    $("vPdf").style.display = d.pdf ? "" : "none";
+    if (d.pdf) $("vPdf").href = d.pdf;
+    $("vPrev").style.display = $("vNext").style.display = shown.length > 1 ? "" : "none";
+    img.onload = fit;
+    img.onerror = () => { $("vLabel").textContent += "  (image missing)"; };
+    img.alt = d.title;
+    img.src = src(d, vm);
+    if (!v.open) v.showModal();
+    if (img.complete && img.naturalWidth) fit();
+  }
+
+  $("vTabs").onclick = e => { const b = e.target.closest("button"); if (b) openViewer(cur, b.dataset.v); };
+  $("vIn").onclick = () => zoomCenter(1.4);
+  $("vOut").onclick = () => zoomCenter(1 / 1.4);
+  $("vFit").onclick = fit;
+  $("vPrev").onclick = () => openViewer(cur - 1);
+  $("vNext").onclick = () => openViewer(cur + 1);
+  $("vClose").onclick = () => v.close();
+
+  stage.addEventListener("wheel", e => {
+    e.preventDefault();
+    const r = stage.getBoundingClientRect();
+    zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+  stage.addEventListener("dblclick", e => {
+    const r = stage.getBoundingClientRect();
+    zoomAt(2, e.clientX - r.left, e.clientY - r.top);
+  });
+  stage.addEventListener("pointerdown", e => {
+    drag = { x: e.clientX - tx, y: e.clientY - ty };
+    stage.setPointerCapture(e.pointerId);
+    stage.classList.add("drag");
+  });
+  stage.addEventListener("pointermove", e => {
+    if (!drag) return;
+    tx = e.clientX - drag.x; ty = e.clientY - drag.y; apply();
+  });
+  const endDrag = () => { drag = null; stage.classList.remove("drag"); };
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+
+  document.addEventListener("keydown", e => {
+    if (!v.open) return;
+    if (e.key === "ArrowLeft") openViewer(cur - 1);
+    if (e.key === "ArrowRight") openViewer(cur + 1);
+    if (e.key === "v" || e.key === "V") openViewer(cur, mode === "model" ? "dwg" : "model");
+    if (e.key === "+" || e.key === "=") zoomCenter(1.4);
+    if (e.key === "-") zoomCenter(1 / 1.4);
+    if (e.key === "0") fit();
+  });
+  window.addEventListener("resize", () => { if (v.open) fit(); });
+
+  renumber();
+})();
+</script>
+<script>
+(function () {
+  const PDF_FILE = "portfolio.pdf";   // file name of the saved PDF; "" hides the download buttons
+  const SITE_URL = "tylerfinkeng.github.io";                // your web address for page 1
+
+  const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const img = (src, cls, gone) => src ? `<img${cls ? ` class="${cls}"` : ""} src="${esc(src)}" alt="" onerror="${gone || "this.remove()"}">` : "";
+  const list = (tag, a) => (a && a.length) ? `<${tag}>${a.map(x => `<li>${esc(x)}</li>`).join("")}</${tag}>` : "";
+  const sec = (h, b) => b ? `<h4>${h}</h4>${b}` : "";
+  const chips = a => (a && a.length) ? `<div class="chips">${a.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : "";
+  const pad = i => String(i + 1).padStart(2, "0");
+  const head = label => `<div class="p-head mono"><span>${esc(SITE.name)} · Portfolio</span><span>${label}</span></div>`;
+  const D = (typeof DRAWINGS !== "undefined") ? DRAWINGS : [];
+
+  /* Page 1: cover */
+  let out = `<div class="pp">
+    <div class="mono">${esc(SITE.title)}</div>
+    <h1>${esc(SITE.name)}</h1>
+    <p class="p-tag">${esc(SITE.tagline)}</p>
+    ${(SITE.facts || []).length ? `<div class="tb">${SITE.facts.map(f => `<div><span class="mono">${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join("")}</div>` : ""}
+    <h4>Contact</h4>
+    <p>${esc(SITE.email)}${SITE.linkedin ? "<br>" + esc(SITE.linkedin.replace(/^https?:\/\//, "")) : ""}${SITE_URL ? "<br>" + esc(SITE_URL) : ""}</p>
+    <h4>About</h4>${(SITE.about || []).map(p => `<p>${esc(p)}</p>`).join("")}
+    <h4>Contents</h4>
+    <ol>${PROJECTS.map(p => `<li>${esc(p.title)}</li>`).join("")}</ol>
+    <p class="mono" style="margin-top:6pt">${D.length ? D.length + " technical drawings · " : ""}Experience &amp; skills</p>
+  </div>`;
+
+  /* One page per project */
+  PROJECTS.forEach((p, i) => {
+    out += `<div class="pp">${head("Project " + pad(i))}
+      <div class="mono">${[p.date, p.role].filter(Boolean).map(esc).join(" · ")}</div>
+      <h2>${esc(p.title)}</h2>
+      ${p.subtitle ? `<p class="p-sub">${esc(p.subtitle)}</p>` : ""}
+      ${chips(p.tools)}
+      ${img(p.cover, "p-cover")}
+      ${sec("Problem", p.problem ? `<p>${esc(p.problem)}</p>` : "")}
+      ${sec("Approach", list("ol", p.approach))}
+      ${sec("Results", list("ul", p.results))}
+      ${(p.images && p.images.length) ? `<div class="p-gal">${p.images.map(g =>
+        `<figure>${img(g.src, "", "this.parentNode.remove()")}<figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>` : ""}
+    </div>`;
+  });
+
+  /* One page per drawing */
+  D.forEach((d, i) => {
+    const no = d.number || "TF-" + String(i + 1).padStart(3, "0");
+    out += `<div class="pp">${head("Drawing " + esc(no))}
+      <div class="mono">${esc(d.project)}</div>
+      <h2>${esc(d.title)}</h2>
+      <p class="mono">${[no, d.scale && "Scale " + d.scale, d.rev && "Rev " + d.rev, "Units " + (d.units || "mm")].filter(Boolean).map(esc).join(" · ")}</p>
+      ${d.notes ? `<p>${esc(d.notes)}</p>` : ""}
+      ${img(d.image, "p-dwg")}
+      ${img(d.model, "p-3d")}
+    </div>`;
+  });
+
+  /* Last page: experience and skills */
+  out += `<div class="pp">${head("Experience &amp; Skills")}
+    <h2>Experience</h2>
+    ${(SITE.experience || []).map(e => `<div class="p-xp"><div class="mono">${esc(e.dates)}</div>
+      <div><b>${esc(e.role)}</b><div class="p-sub">${esc(e.org)}</div>${list("ul", e.bullets)}</div></div>`).join("")}
+    <h2 style="margin-top:14pt">Skills</h2>
+    ${Object.keys(SITE.skills).map(g => `<div class="p-xp"><div class="mono">${esc(g)}</div><div>${esc(SITE.skills[g].join(" · "))}</div></div>`).join("")}
+  </div>`;
+
+  const box = document.createElement("div");
+  box.id = "print";
+  box.innerHTML = out;
+  document.body.appendChild(box);
+
+  /* Download buttons in the hero and contact sections */
+  if (PDF_FILE) {
+    const btn = `<a class="btn" href="${esc(PDF_FILE)}" download>Portfolio PDF</a>`;
+    document.querySelectorAll("#hero .row, #contactBox .row").forEach(r => r.insertAdjacentHTML("beforeend", btn));
+  }
+})();
+</script>
+</body>
+</html>
