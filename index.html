@@ -160,6 +160,8 @@ dialog::backdrop{background:rgba(21,24,29,.65)}
   .p-3d{max-height:2.3in;object-fit:contain;margin-top:8pt}
   .p-xp{display:grid;grid-template-columns:1.5in 1fr;gap:10pt;padding:5pt 0;border-top:.5pt solid var(--line);break-inside:avoid}
 }
+dialog:not([open]){display:none}
+dialog[open]{position:fixed;inset:0;z-index:50}
 </style>
 </head>
 <body>
@@ -939,6 +941,15 @@ const DRAWINGS = [
     document.querySelectorAll("#hero .row, #contactBox .row").forEach(r => r.insertAdjacentHTML("beforeend", btn));
   }
 })();
+</script>
+<script>
+// Fallback for browsers without pop-up (dialog) support
+document.querySelectorAll("dialog").forEach(function (d) {
+  if (typeof d.showModal === "function") return;
+  d.showModal = function () { this.setAttribute("open", ""); };
+  d.close = function () { this.removeAttribute("open"); };
+  Object.defineProperty(d, "open", { get: function () { return this.hasAttribute("open"); } });
+});
 </script>
 </body>
 </html>
